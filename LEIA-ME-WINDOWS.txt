@@ -1,0 +1,12 @@
+RITUAL (PWA) - COMO ABRIR NO WINDOWS
+====================================
+1. Extraia o ZIP: botao direito > "Extrair tudo...".
+2. Tenha o Python instalado (python.org, marque "Add Python to PATH").
+3. De dois cliques em iniciar-servidor.bat.
+4. O navegador abre em http://localhost:8080 - o Ritual funciona e pode ser instalado (Chrome/Edge).
+5. Use SEMPRE a mesma porta (8080): os dados ficam ligados ao endereco.
+6. Feche a janela preta para encerrar o servidor.
+
+Para trazer os dados do Ritual que estava no Claude: la, abra o icone de engrenagem >
+Backup & Seguranca > Exportar backup. Aqui, engrenagem > Backup & Seguranca > Restaurar backup.
+Leia o LEIA-ME.md para publicar em HTTPS e instalar no Android.
