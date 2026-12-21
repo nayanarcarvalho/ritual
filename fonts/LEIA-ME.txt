@@ -1,0 +1,17 @@
+Fontes do Ritual
+================
+O Ritual foi desenhado com duas fontes do Google Fonts (licenca aberta):
+  - Cormorant Garamond (texto)
+  - IM Fell English (titulos)
+
+Este pacote NAO baixa nada da internet. Sem as fontes, o app usa Georgia / fonte serifada do sistema:
+funciona normalmente, so com um visual um pouco diferente.
+
+Para embuti-las no app (opcional, uma vez, com internet):
+1. Baixe as familias em fonts.google.com (botao "Download family") ou use google-webfonts-helper.
+2. Converta/baixe em formato .woff2 e coloque nesta pasta, por exemplo:
+     CormorantGaramond-Regular.woff2, CormorantGaramond-Italic.woff2, CormorantGaramond-SemiBold.woff2,
+     IMFellEnglish-Regular.woff2, IMFellEnglish-Italic.woff2
+3. Em css/fonts.css, acrescente url('../fonts/ARQUIVO.woff2') format('woff2') em cada @font-face.
+4. Em service-worker.js, acrescente os caminhos 'fonts/ARQUIVO.woff2' na lista SHELL e
+   aumente a versao em js/version.js para o aplicativo atualizar.

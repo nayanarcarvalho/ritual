@@ -8,6 +8,6 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('ritual-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})())});
 /* Cada versao responde somente com o proprio cache: arquivos de versoes diferentes nunca se misturam. */
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;if(u.searchParams.has('nocache'))return;
 e.respondWith((async()=>{const c=await caches.open(CACHE);const m=await c.match(r,{ignoreSearch:true});if(m)return m;
 try{return await fetch(r)}catch(_){if(r.mode==='navigate'){const i=await c.match('index.html');if(i)return i}return new Response('Sem conexao e arquivo nao disponivel offline.',{status:503,statusText:'Offline',headers:{'Content-Type':'text/plain; charset=utf-8'}})}})())});

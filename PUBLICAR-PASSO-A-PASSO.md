@@ -19,15 +19,16 @@ Eu (Claude) não publico nada por você e você nunca deve me passar senhas.
    - Marque **Add a README file**
    - Clique **Create repository**.
 3. **Descompacte o ZIP** no computador (botão direito, "Extrair tudo..."). Abra a pasta `ritual-pwa`: dentro dela estão `index.html`, `css`, `js`, `icons` etc.
-4. **Envie os arquivos**: no repositório, clique **Add file** e **Upload files**.
-   - Selecione **tudo o que está dentro** da pasta `ritual-pwa` (não a pasta em si) e arraste para a página.
-   - Confira que aparecem `index.html`, `manifest.json`, `service-worker.js` e as pastas `css`, `js`, `icons`, `fonts`, `docs`.
-   - Se algum arquivo começado por ponto ou sublinhado (`.nojekyll`, `_headers`) não for aceito, tudo bem: nenhum dos dois é necessário no GitHub Pages.
-   - Escreva "Primeira versão" e clique **Commit changes**.
+4. **Envie os arquivos E as pastas** (este é o passo em que mais dá errado):
+   - Abra a pasta `ritual-pwa` no Explorador de Arquivos, aperte **Ctrl+A** (seleciona arquivos **e pastas**: `css`, `js`, `icons`, `fonts`, `docs`) e **arraste tudo de uma vez para a página do GitHub** (Add file > Upload files). Não use o botão "choose your files": ele não envia pastas.
+   - Antes de confirmar, confira na lista da página se aparecem caminhos como `css/app.css`, `js/app.js` e `icons/icon.svg`. Se aparecerem só arquivos soltos (index.html, manifest.json...), as pastas não foram incluídas: cancele e arraste as pastas `css`, `js` e `icons` também.
+   - Se algum arquivo começado por ponto ou sublinhado (`.nojekyll`, `_headers`) não for aceito, tudo bem.
+   - Escreva "Primeira versão" e clique **Commit changes**. Depois abra o repositório e confira que as pastas `css`, `js` e `icons` aparecem na lista.
 5. **Ligue o site**: aba **Settings** do repositório, menu **Pages**. Em "Build and deployment": Source = **Deploy from a branch**; Branch = **main**, pasta **/ (root)**; **Save**.
 6. **Espere 1 a 3 minutos** e recarregue a página. Vai aparecer "Your site is live at `https://SEUUSUARIO.github.io/ritual/`".
-7. **Abra o endereço no computador**: o Ritual deve abrir. Em ⚙ Configurações > Privacidade e armazenamento, confira "Versão: 1.0.0".
-8. Siga o `TESTE-NO-ANDROID.md`.
+7. **Confira a publicação**: abra `https://SEUUSUARIO.github.io/ritual/verificar.html`. Ela lista cada arquivo como OK ou FALTA.
+8. **Abra o endereço no computador**: o Ritual deve abrir. Em ⚙ Configurações > Privacidade e armazenamento, confira "Versão: 1.0.1".
+9. Siga o `TESTE-NO-ANDROID.md`.
 
 ## Cuidados
 - Nunca envie arquivos de backup (`.json` do Ritual) ao repositório: ele é público.
@@ -39,3 +40,6 @@ Eu (Claude) não publico nada por você e você nunca deve me passar senhas.
 2. No GitHub: abra `js/version.js`, clique no lápis, mude `1.0.0` para `1.0.1`, **Commit changes**. (Sem isso o celular não percebe a mudança.)
 3. Substitua os arquivos alterados com **Add file > Upload files** (mesmo nome sobrescreve).
 4. Espere alguns minutos. No celular, abra o Ritual com internet: aparece "Nova versão disponível". Termine o que estava escrevendo e toque em **Atualizar**.
+
+## Se a página abrir em branco
+Quase sempre é porque as pastas `css`, `js` ou `icons` não foram enviadas (o Console do Chrome mostra erros 404 para `app.js`, `app.css` etc.). Abra `.../ritual/verificar.html` para ver o que falta e siga `ATUALIZAR-NO-GITHUB.md`. Depois de corrigir, espere alguns minutos e teste em uma janela anônima (não limpe os dados do navegador).

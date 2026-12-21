@@ -22,5 +22,9 @@
 <script src="js/version.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pwa.js"></script>
+<script>
+/* Rede de seguranca: se js/app.js nao carregar (pastas nao enviadas na publicacao), mostra o que fazer em vez de tela em branco. */
+setTimeout(function(){if(typeof draw==='undefined'){var m=document.getElementById('main');if(m)m.innerHTML='<div style="padding:24px;font:18px/1.45 Georgia,serif;color:#713B45"><h1 style="font-weight:400">Ritual</h1><p>Os arquivos do aplicativo n\u00e3o foram encontrados neste endere\u00e7o (as pastas css, js ou icons n\u00e3o foram enviadas).</p><p>Abra <a href="verificar.html">verificar.html</a> para ver exatamente o que falta e como corrigir.</p></div>'}},4000);
+</script>
 </body>
 </html>

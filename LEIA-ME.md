@@ -1,5 +1,7 @@
 # Ritual (PWA) - instruções
 
+**Se a publicação abrir em branco:** `ATUALIZAR-NO-GITHUB.md` e `verificar.html`.
+
 **Comece por aqui:** `PUBLICAR-PASSO-A-PASSO.md` (publicar de graça), `TESTE-NO-ANDROID.md` (roteiro no celular) e `SEGURANCA-DOS-DADOS.md` (backups e atualizações).
 
 Versão independente do Ritual: abre no navegador, instala como aplicativo e funciona offline.

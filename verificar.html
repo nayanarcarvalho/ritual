@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ritual - verificar publicação</title>
+<style>body{font:18px/1.45 Georgia,serif;background:#F2E8D5;color:#302A30;max-width:640px;margin:0 auto;padding:20px}h1{color:#713B45;font-weight:400}.ok{color:#35483D}.no{color:#A64F3C;font-weight:bold}li{margin:4px 0;word-break:break-all}.box{border:1px solid #A87943;padding:12px;margin:14px 0;background:#EADBC0}a{color:#713B45}</style></head>
+<body><h1>Verificar a publicação do Ritual</h1>
+<p>Esta página confere se todos os arquivos do aplicativo estão neste endereço. Ela não lê nem envia seus dados.</p>
+<div id="resumo" class="box">Verificando…</div><ul id="lista"></ul>
+<p><a href="./">Abrir o Ritual</a></p>
+<script>
+var ARQ=['index.html','manifest.json','service-worker.js','css/app.css','css/fonts.css','js/version.js','js/app.js','js/pwa.js','icons/icon.svg','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
+var base=new URL('.',location.href),falta=[],lista=document.getElementById('lista');
+Promise.all(ARQ.map(function(f){return fetch(new URL(f,base).href+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return {f:f,ok:r.ok,s:r.status}}).catch(function(){return {f:f,ok:false,s:'erro'}})})).then(function(rs){
+rs.forEach(function(r){var li=document.createElement('li');li.className=r.ok?'ok':'no';li.textContent=(r.ok?'OK     ':'FALTA  ')+r.f+(r.ok?'':' ('+r.s+')');lista.appendChild(li);if(!r.ok)falta.push(r.f)});
+var pastas=[];falta.forEach(function(f){var p=f.indexOf('/')>0?f.split('/')[0]+'/':'';if(p&&pastas.indexOf(p)<0)pastas.push(p)});
+var el=document.getElementById('resumo');
+if(!falta.length){el.innerHTML='<b class="ok">Tudo certo.</b> Todos os '+ARQ.length+' arquivos essenciais estão publicados em <code></code>. Se o app ainda aparecer em branco, espere 5 a 10 minutos e abra em uma janela anônima.';el.querySelector('code').textContent=base.href}
+else{el.innerHTML='<b class="no">Faltam '+falta.length+' arquivo(s).</b>'+(pastas.length?' Pastas que não chegaram ao GitHub: <b>'+pastas.join(' ')+'</b>':'')+'<br>Envie novamente os arquivos que faltam (veja ATUALIZAR-NO-GITHUB.md): arraste as <b>pastas inteiras</b> para a página Upload files do GitHub, sem usar o botão "choose your files".'}
+});
+</script></body></html>

@@ -1,0 +1,5 @@
+/* Fontes do Ritual: Cormorant Garamond (texto) e IM Fell English (titulos).
+   Este pacote NAO depende de internet: se as fontes estiverem instaladas no aparelho, elas sao usadas;
+   caso contrario o app usa Georgia ou a fonte serifada do sistema (veja fonts/LEIA-ME.txt para embuti-las). */
+@font-face{font-family:'Cormorant Garamond';src:local('Cormorant Garamond'),local('CormorantGaramond-Regular');font-display:swap}
+@font-face{font-family:'IM Fell English';src:local('IM Fell English'),local('IMFellEnglish-Regular');font-display:swap}
