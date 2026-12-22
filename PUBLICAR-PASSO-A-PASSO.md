@@ -27,7 +27,7 @@ Eu (Claude) não publico nada por você e você nunca deve me passar senhas.
 5. **Ligue o site**: aba **Settings** do repositório, menu **Pages**. Em "Build and deployment": Source = **Deploy from a branch**; Branch = **main**, pasta **/ (root)**; **Save**.
 6. **Espere 1 a 3 minutos** e recarregue a página. Vai aparecer "Your site is live at `https://SEUUSUARIO.github.io/ritual/`".
 7. **Confira a publicação**: abra `https://SEUUSUARIO.github.io/ritual/verificar.html`. Ela lista cada arquivo como OK ou FALTA.
-8. **Abra o endereço no computador**: o Ritual deve abrir. Em ⚙ Configurações > Privacidade e armazenamento, confira "Versão: 1.0.1".
+8. **Abra o endereço no computador**: o Ritual deve abrir. Em ⚙ Configurações > Privacidade e armazenamento, confira "Versão: 1.0.2".
 9. Siga o `TESTE-NO-ANDROID.md`.
 
 ## Cuidados
